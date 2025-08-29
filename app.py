@@ -1,23 +1,22 @@
 import streamlit as st
 
-st.set_page_config(page_title="Aplikasi Multi-Fitur", page_icon="🧮", layout="centered")
+st.set_page_config(page_title="Aplikasi Multi-Fitur", layout="centered")
+st.title("Aplikasi Streamlit Multi-Fitur")
+st.write("Aplikasi ini memiliki 3 fitur utama: Kalkulator, Konversi Suhu, dan Deret Fibonacci. Silakan pilih di menu sidebar.")
 
-st.title("🧮 Aplikasi Streamlit Multi-Fitur")
-st.write("Aplikasi ini memiliki 3 fitur utama: **Kalkulator**, **Konversi Suhu**, dan **Deret Fibonacci**. Silakan pilih di menu sidebar.")
+menu = st.sidebar.radio("Pilih Fitur", ["Kalkulator", "Konversi Suhu", "Deret Fibonacci"])
 
-menu = st.sidebar.radio("📌 Pilih Fitur", ["Kalkulator ➕", "Konversi Suhu 🌡️", "Deret Fibonacci 🔢"])
-
-if menu == "Kalkulator ➕":
+if menu == "Kalkulator":
     st.header("Kalkulator Sederhana")
     st.caption("Masukkan dua angka lalu pilih operator untuk menghitung.")
 
     col1, col2 = st.columns(2)
     with col1:
-        a = st.number_input("🔢 Angka Pertama", value=0.0)
+        a = st.number_input("Angka Pertama", value=0.0)
     with col2:
-        b = st.number_input("🔢 Angka Kedua", value=0.0)
+        b = st.number_input("Angka Kedua", value=0.0)
 
-    operator = st.selectbox("⚙️ Pilih Operator", ["+", "-", "*", "/"])
+    operator = st.selectbox("Pilih Operator", ["+", "-", "*", "/"])
 
     if st.button("Hitung", use_container_width=True):
         if operator == "+":
@@ -28,13 +27,13 @@ if menu == "Kalkulator ➕":
             hasil = a * b
         elif operator == "/":
             hasil = a / b if b != 0 else "Error: Pembagian dengan nol!"
-        st.success(f"✅ Hasil: **{hasil}**")
+        st.success(f"Hasil: {hasil}")
 
-elif menu == "Konversi Suhu 🌡️":
+elif menu == "Konversi Suhu":
     st.header("Konversi Suhu")
     st.caption("Masukkan nilai suhu, pilih satuan asal dan tujuan, lalu klik konversi.")
 
-    nilai = st.number_input("🌡️ Masukkan Nilai Suhu", value=0.0)
+    nilai = st.number_input("Masukkan Nilai Suhu", value=0.0)
     col1, col2 = st.columns(2)
     with col1:
         satuan_asal = st.selectbox("Dari Satuan", ["Celcius", "Reamur", "Fahrenheit"])
@@ -66,9 +65,9 @@ elif menu == "Konversi Suhu 🌡️":
 
     if st.button("Konversi", use_container_width=True):
         hasil = konversi_suhu(nilai, satuan_asal, satuan_tujuan)
-        st.info(f"🌡️ Hasil: **{hasil:.2f} {satuan_tujuan}**")
+        st.info(f"Hasil: {hasil:.2f} {satuan_tujuan}")
 
-elif menu == "Deret Fibonacci 🔢":
+elif menu == "Deret Fibonacci":
     st.header("Deret Fibonacci")
     st.caption("Masukkan jumlah n untuk menampilkan n angka pertama dalam deret Fibonacci.")
 
@@ -82,5 +81,5 @@ elif menu == "Deret Fibonacci 🔢":
 
     if st.button("Generate", use_container_width=True):
         deret = fibonacci(int(n))
-        st.write("🔢 Deret Fibonacci:")
+        st.write("Deret Fibonacci:")
         st.success(deret)
